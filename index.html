@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Property Virtual Tour</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="slideshow-container"></div>
+
+<script>
+const imageCount = 49; // total images
+const container = document.querySelector(".slideshow-container");
+
+for(let i = 1; i <= imageCount; i++) {
+  const img = document.createElement("img");
+  img.src = `${i}.jpg`;
+  img.classList.add("fade");
+  container.appendChild(img);
+}
+
+let slideIndex = 0;
+const slides = document.querySelectorAll(".slideshow-container img");
+
+function showSlides() {
+  slides.forEach((slide, i) => {
+    slide.style.opacity = (i === slideIndex) ? 1 : 0;
+  });
+  slideIndex = (slideIndex + 1) % slides.length;
+  setTimeout(showSlides, 3000); // 3 seconds per slide
+}
+
+showSlides();
+</script>
+
+</body>
+</html>
