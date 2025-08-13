@@ -1,39 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Property Virtual Tour</title>
-<link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Tour</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="slideshow-container"></div>
+    <div class="slideshow-container">
+        <img id="slideshow" src="1.jpg" alt="Slideshow">
+        
+        <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="next" onclick="changeSlide(1)">&#10095;</button>
+    </div>
 
-<script>
-const imageCount = 49; // total images
-const container = document.querySelector(".slideshow-container");
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 49;
+        let slideshow = document.getElementById("slideshow");
 
-for(let i = 1; i <= imageCount; i++) {
-  const img = document.createElement("img");
-  img.src = `${i}.jpg`;
-  img.classList.add("fade");
-  container.appendChild(img);
-}
+        function showSlide(num) {
+            if (num > totalSlides) currentSlide = 1;
+            if (num < 1) currentSlide = totalSlides;
+            slideshow.src = currentSlide + ".jpg";
+        }
 
-let slideIndex = 0;
-const slides = document.querySelectorAll(".slideshow-container img");
+        function changeSlide(step) {
+            currentSlide += step;
+            showSlide(currentSlide);
+        }
 
-function showSlides() {
-  slides.forEach((slide, i) => {
-    slide.style.opacity = (i === slideIndex) ? 1 : 0;
-  });
-  slideIndex = (slideIndex + 1) % slides.length;
-  setTimeout(showSlides, 3000); // 3 seconds per slide
-}
-
-showSlides();
-</script>
+        // Auto play every 2 seconds
+        setInterval(() => {
+            changeSlide(1);
+        }, 2000);
+    </script>
 
 </body>
 </html>
